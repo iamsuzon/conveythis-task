@@ -17,5 +17,8 @@
     "@playwright/test": "^1.66.1",
     "chrome-launcher": "^1.2.3",
     "lighthouse": "^13.9.1"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
