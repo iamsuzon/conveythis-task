@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Local runs build the site and serve dist/ at the root, like Vercel.
-const BASE_PATH = (process.env.BASE_PATH ?? '').replace(/\/$/, '');
+// Local runs build + preview the site under the same base path as GitHub Pages.
+const BASE_PATH = process.env.BASE_PATH ?? '/conveythis-task';
 const TARGET_URL = process.env.TARGET_URL; // set to test the live site instead
 const localURL = `http://localhost:4321${BASE_PATH}/`;
 

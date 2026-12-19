@@ -1,12 +1,12 @@
-// Minimal static server for dist/ (at the root, like Vercel), with gzip
-// like a real host. Used by Playwright and the Lighthouse script.
+// Minimal static server for dist/ under the GitHub Pages base path, with gzip
+// like GitHub Pages. Used by Playwright and the Lighthouse script.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const PORT = Number(process.env.PORT ?? 4321);
-const BASE = (process.env.BASE_PATH ?? '').replace(/\/$/, '');
+const BASE = (process.env.BASE_PATH ?? '/conveythis-task').replace(/\/$/, '');
 const ROOT = new URL('../dist/', import.meta.url).pathname;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',

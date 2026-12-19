@@ -9,13 +9,13 @@ npm install
 npm run dev
 ```
 
-The site is served at the domain root (`/`), the same as on Vercel.
+The dev server serves the page under the base path `/conveythis-task/`.
 
 ## Test it
 
 ```sh
 npm test                                  # builds, serves dist/ on port 4321, runs Playwright
-TARGET_URL=https://conveythis-task.vercel.app/ npm test   # test the live site instead
+TARGET_URL=https://iamsuzon.github.io/conveythis-task/ npm test   # test the live site instead
 npm run lighthouse                        # mobile Lighthouse, median of 3 runs
 ```
 
@@ -25,8 +25,4 @@ To regenerate the social image (`public/og.png`, 1200x630): `node scripts/og-ima
 
 ## Deploy
 
-Hosted on Vercel through its Git integration. Vercel detects Astro, runs `npm run build` and serves `dist/`. Every push to `main` deploys to production, and pull requests get preview URLs.
-
-At build time `astro.config.mjs` reads Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, so the canonical link and `og:image` always use the production address.
-
-`.github/workflows/test.yml` runs the Playwright tests on every push and pull request.
+Pushing to `main` runs `.github/workflows/deploy.yml`: it installs dependencies, runs the Playwright tests, builds the site with the real GitHub Pages address (`SITE_URL`, `BASE_PATH`) and publishes `dist/` to GitHub Pages. Enable Pages with "GitHub Actions" as the source in the repository settings.

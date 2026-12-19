@@ -6,7 +6,7 @@
 import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
 
-const url = process.env.TARGET_URL ?? `http://localhost:4321${process.env.BASE_PATH ?? ''}/`;
+const url = process.env.TARGET_URL ?? `http://localhost:4321${process.env.BASE_PATH ?? '/conveythis-task'}/`;
 const RUNS = Number(process.env.RUNS ?? 3);
 const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
 
